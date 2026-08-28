@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Bhavesh</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    background:#030303;
+    color:white;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background{
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,190,60,.08), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(255,215,100,.06), transparent 35%),
+        #030303;
+    overflow:hidden;
+}
+
+.background::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(255,190,60,.04);
+    filter:blur(100px);
+    top:-150px;
+    left:-150px;
+}
+
+.background::after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:rgba(255,190,60,.035);
+    filter:blur(120px);
+    bottom:-180px;
+    right:-150px;
+}
+
+/* =========================
+   STARS
+========================= */
+
+.stars{
+    position:absolute;
+    inset:0;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:.5;
+    animation:twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+    0%,100%{
+        opacity:.15;
+        transform:scale(.7);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.5);
+    }
+}
+
+/* =========================
+   MUSIC
+========================= */
+
+.music-btn{
+    position:fixed;
+    right:22px;
+    top:20px;
+    z-index:100;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(15,15,15,.7);
+    backdrop-filter:blur(15px);
+    color:white;
+    border-radius:50px;
+    padding:10px 16px;
+    cursor:pointer;
+    font-size:12px;
+    transition:.3s;
+}
+
+.music-btn:hover{
+    border-color:#f5c76a;
+    transform:translateY(-2px);
+}
+
+.music-dot{
+    display:inline-block;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#777;
+    margin-right:8px;
+}
+
+.music-btn.active .music-dot{
+    background:#f5c76a;
+    box-shadow:0 0 15px #f5c76a;
+}
+
+/* =========================
+   SCREENS
+========================= */
+
+.screen{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    opacity:0;
+    visibility:hidden;
+    transform:scale(1.05);
+    transition:
+        opacity .8s ease,
+        transform .8s ease,
+        visibility .8s;
+}
+
+.screen.active{
+    opacity:1;
+    visibility:visible;
+    transform:scale(1);
+}
+
+.content{
+    width:min(900px,100%);
+    position:relative;
+    z-index:5;
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.small-title{
+    color:#e9b94f;
+    font-size:11px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    margin-bottom:25px;
+}
+
+h1{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:clamp(55px,10vw,125px);
+    line-height:.85;
+    letter-spacing:-6px;
+}
+
+.gold{
+    background:linear-gradient(
+        110deg,
+        #fff,
+        #f5c76a,
+        #fff1ad,
+        #c98c25
+    );
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.name{
+    display:block;
+    font-size:.75em;
+    margin-top:18px;
+}
+
+.subtitle{
+    margin:30px auto 35px;
+    max-width:620px;
+    color:#aaa;
+    line-height:1.8;
+    font-size:16px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.main-btn{
+    border:none;
+    outline:none;
+    cursor:pointer;
+
+    padding:17px 30px;
+
+    border-radius:100px;
+
+    font-weight:800;
+    letter-spacing:1px;
+
+    color:#171109;
+
+    background:linear-gradient(
+        120deg,
+        #ffe49a,
+        #e9ae3c,
+        #fff0b0
+    );
+
+    box-shadow:
+        0 10px 40px rgba(230,170,55,.2),
+        inset 0 1px rgba(255,255,255,.7);
+
+    transition:.35s;
+}
+
+.main-btn:hover{
+    transform:translateY(-5px) scale(1.03);
+
+    box-shadow:
+        0 20px 60px rgba(230,170,55,.35);
+}
+
+.main-btn:active{
+    transform:scale(.96);
+}
+
+/* =========================
+   SCENE 1
+========================= */
+
+.intro-line{
+    width:70px;
+    height:1px;
+    background:#e8b64f;
+    margin:0 auto 25px;
+    box-shadow:0 0 15px #e8b64f;
+}
+
+.scroll-hint{
+    position:absolute;
+    bottom:35px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#555;
+    font-size:10px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+/* =========================
+   SCENE 2
+========================= */
+
+.question{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(48px,8vw,90px);
+    margin-bottom:20px;
+}
+
+.question span{
+    color:#f5c76a;
+}
+
+.gift-preview{
+    width:100px;
+    height:100px;
+    margin:0 auto 35px;
+    position:relative;
+}
+
+.gift-preview .box{
+    position:absolute;
+    bottom:0;
+    left:10px;
+    width:80px;
+    height:60px;
+    background:linear-gradient(135deg,#17120a,#070707);
+    border:1px solid #dca83e;
+    border-radius:5px;
+}
+
+.gift-preview .box::after{
+    content:"";
+    position:absolute;
+    width:13px;
+    height:100%;
+    left:33px;
+    top:0;
+    background:linear-gradient(
+        90deg,
+        #bd8125,
+        #ffe49a,
+        #bd8125
+    );
+}
+
+.gift-preview .lid{
+    position:absolute;
+    left:4px;
+    top:25px;
+    width:92px;
+    height:22px;
+    background:#12100c;
+    border:1px solid #dca83e;
+    border-radius:4px;
+}
+
+/* =========================
+   GIFT SCREEN
+========================= */
+
+.gift-screen-title{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(45px,7vw,80px);
+    margin-bottom:8px;
+}
+
+.gift-screen-sub{
+    color:#888;
+    margin-bottom:50px;
+}
+
+/* =========================
+   3D GIFT
+========================= */
+
+.gift{
+    width:250px;
+    height:210px;
+    position:relative;
+    margin:0 auto;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    filter:drop-shadow(0 35px 40px rgba(0,0,0,.8));
+    transition:.3s;
+}
+
+.gift:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+.gift-body{
+    position:absolute;
+    width:220px;
+    height:145px;
+    left:15px;
+    bottom:0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #19150d,
+            #080808
+        );
+
+    border:1px solid #e2b14b;
+    border-radius:7px;
+
+    box-shadow:
+        inset 0 0 30px rgba(255,190,60,.05);
+}
+
+.gift-body::before{
+    content:"";
+    position:absolute;
+    width:38px;
+    height:100%;
+    left:91px;
+    top:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #b97918,
+            #ffe49a,
+            #b97918
+        );
+}
+
+.gift-lid{
+    position:absolute;
+    width:250px;
+    height:52px;
+    left:0;
+    top:45px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1a160f,
+            #080808
+        );
+
+    border:1px solid #edbf59;
+    border-radius:8px;
+
+    z-index:5;
+
+    transition:
+        transform 1s cubic-bezier(.2,.8,.2,1),
+        opacity .8s;
+}
+
+.gift-lid::after{
+    content:"";
+    position:absolute;
+    width:40px;
+    height:100%;
+    left:104px;
+    top:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            #b97918,
+            #ffe49a,
+            #b97918
+        );
+}
+
+/* Ribbon */
+
+.ribbon{
+    position:absolute;
+    z-index:10;
+    left:98px;
+    top:20px;
+    width:55px;
+    height:55px;
+}
+
+.ribbon::before,
+.ribbon::after{
+    content:"";
+    position:absolute;
+
+    width:37px;
+    height:25px;
+
+    border:5px solid #f5c76a;
+
+    border-radius:50% 50% 50% 10px;
+}
+
+.ribbon::before{
+    left:-12px;
+    transform:rotate(32deg);
+}
+
+.ribbon::after{
+    right:-12px;
+    transform:rotate(-32deg);
+}
+
+.ribbon-center{
+    position:absolute;
+    width:17px;
+    height:17px;
+    background:#f5c76a;
+    border-radius:50%;
+    left:19px;
+    top:18px;
+}
+
+/* Open */
+
+.gift.open .gift-lid{
+    transform:
+        translateY(-130px)
+        rotate(-8deg);
+    opacity:0;
+}
+
+.gift.open{
+    animation:giftJump .7s ease;
+}
+
+@keyframes giftJump{
+    0%{
+        transform:scale(1);
+    }
+
+    45%{
+        transform:scale(1.12) translateY(-10px);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+.tap-text{
+    margin-top:35px;
+    color:#777;
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message-card{
+    max-width:850px;
+    margin:auto;
+
+    padding:
+        clamp(35px,6vw,75px);
+
+    border-radius:30px;
+
+    border:1px solid rgba(255,255,255,.12);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24,24,24,.85),
+            rgba(8,8,8,.92)
+        );
+
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.7),
+        inset 0 1px rgba(255,255,255,.04);
+
+    position:relative;
+    overflow:hidden;
+}
+
+.message-card::before{
+    content:"“";
+
+    position:absolute;
+
+    right:20px;
+    top:-50px;
+
+    font-family:serif;
+
+    font-size:250px;
+
+    color:rgba(245,199,106,.04);
+}
+
+.message-label{
+    color:#e7b64e;
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    margin-bottom:25px;
+}
+
+.message-title{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(35px,5vw,60px);
+    line-height:1.1;
+    margin-bottom:28px;
+}
+
+.message-text{
+    color:#bbb;
+    font-size:16px;
+    line-height:1.9;
+    max-width:720px;
+    margin:auto;
+}
+
+.signature{
+    margin-top:35px;
+    font-family:"Playfair Display",serif;
+    font-size:30px;
+    color:#f5c76a;
+}
+
+/* =========================
+   FINAL
+========================= */
+
+.final-title{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:clamp(45px,8vw,95px);
+    line-height:.9;
+    letter-spacing:-4px;
+}
+
+.final-heart{
+    font-size:50px;
+    margin:30px 0;
+    animation:heartBeat 1.4s infinite;
+}
+
+@keyframes heartBeat{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.18);
+    }
+}
+
+.final-small{
+    color:#777;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:10px;
+    margin-top:30px;
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+#confetti{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:200;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:600px){
+
+    .music-btn{
+        right:12px;
+        top:12px;
+    }
+
+    h1{
+        letter-spacing:-3px;
+    }
+
+    .hero-copy,
+    .subtitle{
+        font-size:14px;
+    }
+
+    .gift{
+        transform:scale(.85);
+    }
+
+    .gift:hover{
+        transform:scale(.9);
+    }
+
+    .message-card{
+        padding:32px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="stars" id="stars"></div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<!-- MUSIC BUTTON -->
+<button class="music-btn" id="musicBtn">
+    <span class="music-dot"></span>
+    <span id="musicText">Music Off</span> ♪
+</button>
+
+
+<!-- ==================================================
+     SCREEN 1
+================================================== -->
+
+<section class="screen active" id="screen1">
+
+    <div class="content">
+
+        <div class="intro-line"></div>
+
+        <div class="small-title">
+            A special day for someone special
+        </div>
+
+        <h1>
+            <span class="gold">HAPPY</span>
+            <span class="gold">BIRTHDAY</span>
+
+            <span class="name gold">
+                BHAVESH
+            </span>
+        </h1>
+
+        <p class="subtitle">
+            Today is your day.
+            And this time, I didn't want to send just a normal birthday wish.
+        </p>
+
+        <button class="main-btn" onclick="nextScreen(2)">
+            READY?
+            ✦
+        </button>
+
+    </div>
+
+    <div class="scroll-hint">
+        Your surprise starts here
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     SCREEN 2
+================================================== -->
+
+<section class="screen" id="screen2">
+
+    <div class="content">
+
+        <div class="small-title">
+            Wait...
+        </div>
+
+        <div class="gift-preview">
+
+            <div class="lid"></div>
+
+            <div class="box"></div>
+
+        </div>
+
+        <div class="question">
+            I have something<br>
+            <span>special</span> for you.
+        </div>
+
+        <p class="subtitle">
+            No ordinary birthday message this time.
+            There is a little surprise waiting for you.
+        </p>
+
+        <button class="main-btn" onclick="nextScreen(3)">
+            I HAVE A GIFT FOR YOU
+            🎁
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     SCREEN 3
+================================================== -->
+
+<section class="screen" id="screen3">
+
+    <div class="content">
+
+        <div class="small-title">
+            One last step
+        </div>
+
+        <div class="gift-screen-title gold">
+            Your Gift
+        </div>
+
+        <div class="gift-screen-sub">
+            Tap the gift and see what's inside.
+        </div>
+
+        <div class="gift" id="gift">
+
+            <div class="ribbon">
+                <div class="ribbon-center"></div>
+            </div>
+
+            <div class="gift-lid"></div>
+
+            <div class="gift-body"></div>
+
+        </div>
+
+        <div class="tap-text">
+            Tap to open
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     SCREEN 4 - MESSAGE
+================================================== -->
+
+<section class="screen" id="screen4">
+
+    <div class="content">
+
+        <div class="message-card">
+
+            <div class="message-label">
+                A personal message from Sahil
+            </div>
+
+            <div class="message-title">
+                Happy Birthday,<br>
+                Bhavesh. ❤️
+            </div>
+
+            <p class="message-text">
+
+                I hope this birthday brings you a year full of
+                happiness, confidence, success and countless
+                reasons to smile.
+
+                <br><br>
+
+                Keep chasing your dreams, keep enjoying the little
+                moments, and never stop being the person you are.
+                Life is going to bring many new chapters,
+                and I hope every one of them gives you something
+                worth remembering.
+
+                <br><br>
+
+                Have an amazing birthday and an even more amazing
+                year ahead.
+
+            </p>
+
+            <div class="signature">
+                — Sahil
+            </div>
+
+            <br>
+
+            <button class="main-btn" onclick="nextScreen(5)">
+                ONE LAST THING
+                ✦
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     SCREEN 5
+================================================== -->
+
+<section class="screen" id="screen5">
+
+    <div class="content">
+
+        <div class="small-title">
+            And finally...
+        </div>
+
+        <div class="final-title">
+
+            <span class="gold">
+                HAPPY
+            </span>
+
+            <br>
+
+            <span class="gold">
+                BIRTHDAY
+            </span>
+
+            <br>
+
+            BHAVESH
+
+        </div>
+
+        <div class="final-heart">
+            ❤️
+        </div>
+
+        <button class="main-btn" onclick="restart()">
+            EXPERIENCE AGAIN
+            ↻
+        </button>
+
+        <div class="final-small">
+            Made with ❤️ by Sahil
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* ==================================================
+   STARS
+================================================== */
+
+const starsContainer =
+    document.getElementById("stars");
+
+for(let i = 0; i < 160; i++){
+
+    const star =
+        document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left =
+        Math.random() * 100 + "%";
+
+    star.style.top =
+        Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    star.style.animationDuration =
+        (2 + Math.random() * 4) + "s";
+
+    starsContainer.appendChild(star);
+}
+
+
+/* ==================================================
+   SCREEN NAVIGATION
+================================================== */
+
+let currentScreen = 1;
+
+function nextScreen(number){
+
+    const current =
+        document.getElementById(
+            "screen" + currentScreen
+        );
+
+    const next =
+        document.getElementById(
+            "screen" + number
+        );
+
+    if(!next) return;
+
+    current.classList.remove("active");
+
+    setTimeout(() => {
+
+        next.classList.add("active");
+
+    },150);
+
+    currentScreen = number;
+
+}
+
+
+/* ==================================================
+   GIFT
+================================================== */
+
+const gift =
+    document.getElementById("gift");
+
+let giftOpened = false;
+
+gift.addEventListener("click", function(){
+
+    if(giftOpened) return;
+
+    giftOpened = true;
+
+    gift.classList.add("open");
+
+    createConfetti();
+
+    setTimeout(() => {
+
+        nextScreen(4);
+
+    },1200);
+
+});
+
+
+/* ==================================================
+   CONFETTI
+================================================== */
+
+const canvas =
+    document.getElementById("confetti");
+
+const ctx =
+    canvas.getContext("2d");
+
+let confetti = [];
+
+function resizeCanvas(){
+
+    canvas.width =
+        window.innerWidth;
+
+    canvas.height =
+        window.innerHeight;
+
+}
+
+resizeCanvas();
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+function createConfetti(){
+
+    confetti = [];
+
+    for(let i=0;i<180;i++){
+
+        confetti.push({
+
+            x:
+                window.innerWidth / 2,
+
+            y:
+                window.innerHeight / 2,
+
+            vx:
+                (Math.random()-.5)*14,
+
+            vy:
+                -Math.random()*13-4,
+
+            size:
+                Math.random()*7+3,
+
+            rotation:
+                Math.random()*Math.PI*2,
+
+            rotationSpeed:
+                (Math.random()-.5)*.3,
+
+            life:1
+
+        });
+
+    }
+
+    animateConfetti();
+
+}
+
+
+function animateConfetti(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    confetti.forEach(p => {
+
+        p.x += p.vx;
+
+        p.y += p.vy;
+
+        p.vy += .25;
+
+        p.rotation +=
+            p.rotationSpeed;
+
+        p.life -= .008;
+
+        ctx.save();
+
+        ctx.globalAlpha =
+            Math.max(0,p.life);
+
+        ctx.translate(
+            p.x,
+            p.y
+        );
+
+        ctx.rotate(
+            p.rotation
+        );
+
+        const colors = [
+            "#f5c76a",
+            "#fff0b0",
+            "#ffffff",
+            "#d99c35",
+            "#b77a20"
+        ];
+
+        ctx.fillStyle =
+            colors[
+                Math.floor(
+                    Math.random() *
+                    colors.length
+                )
+            ];
+
+        ctx.fillRect(
+            -p.size/2,
+            -p.size/2,
+            p.size,
+            p.size
+        );
+
+        ctx.restore();
+
+    });
+
+    confetti =
+        confetti.filter(
+            p =>
+                p.life > 0 &&
+                p.y < canvas.height + 50
+        );
+
+    if(confetti.length){
+
+        requestAnimationFrame(
+            animateConfetti
+        );
+
+    }
+
+}
+
+
+/* ==================================================
+   MUSIC
+   Non-emotional birthday style
+================================================== */
+
+let audioContext = null;
+let master = null;
+let musicTimer = null;
+let musicOn = false;
+let musicStep = 0;
+
+
+/*
+   Bright / celebratory melody.
+   It is generated by the browser,
+   so no external music file is required.
+*/
+
+const melody = [
+
+    261.63,
+    329.63,
+    392.00,
+    523.25,
+
+    392.00,
+    329.63,
+    293.66,
+    392.00,
+
+    329.63,
+    392.00,
+    523.25,
+    659.25,
+
+    523.25,
+    392.00,
+    329.63,
+    261.63
+
+];
+
+
+function startMusic(){
+
+    audioContext =
+        new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+
+    master =
+        audioContext.createGain();
+
+    master.gain.value =
+        0.065;
+
+    master.connect(
+        audioContext.destination
+    );
+
+    musicOn = true;
+
+    document
+        .getElementById("musicBtn")
+        .classList.add("active");
+
+    document
+        .getElementById("musicText")
+        .textContent =
+        "Music On";
+
+    playMusicStep();
+
+    musicTimer =
+        setInterval(
+            playMusicStep,
+            300
+        );
+
+}
+
+
+function playMusicStep(){
+
+    if(!audioContext)
+        return;
+
+    const time =
+        audioContext.currentTime;
+
+    const note =
+        melody[
+            musicStep %
+            melody.length
+        ];
+
+    musicStep++;
+
+    const oscillator =
+        audioContext.createOscillator();
+
+    const gain =
+        audioContext.createGain();
+
+    oscillator.type =
+        "triangle";
+
+    oscillator.frequency.value =
+        note;
+
+    gain.gain.setValueAtTime(
+        0.0001,
+        time
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.22,
+        time + .02
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        time + .24
+    );
+
+    oscillator.connect(gain);
+
+    gain.connect(master);
+
+    oscillator.start(time);
+
+    oscillator.stop(
+        time + .26
+    );
+
+
+    /*
+       Small bass hit every 4 notes
+    */
+
+    if(musicStep % 4 === 1){
+
+        const bass =
+            audioContext.createOscillator();
+
+        const bassGain =
+            audioContext.createGain();
+
+        bass.type =
+            "sine";
+
+        bass.frequency.value =
+            130.81;
+
+        bassGain.gain.setValueAtTime(
+            0.0001,
+            time
+        );
+
+        bassGain.gain.exponentialRampToValueAtTime(
+            0.12,
+            time + .01
+        );
+
+        bassGain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            time + .18
+        );
+
+        bass.connect(
+            bassGain
+        );
+
+        bassGain.connect(
+            master
+        );
+
+        bass.start(time);
+
+        bass.stop(
+            time + .2
+        );
+
+    }
+
+}
+
+
+function stopMusic(){
+
+    clearInterval(
+        musicTimer
+    );
+
+    musicTimer = null;
+
+    if(audioContext){
+
+        audioContext.close();
+
+        audioContext = null;
+
+    }
+
+    musicOn = false;
+
+    document
+        .getElementById("musicBtn")
+        .classList.remove("active");
+
+    document
+        .getElementById("musicText")
+        .textContent =
+        "Music Off";
+
+}
+
+
+document
+    .getElementById("musicBtn")
+    .addEventListener(
+        "click",
+        function(){
+
+            if(musicOn){
+
+                stopMusic();
+
+            }else{
+
+                startMusic();
+
+            }
+
+        }
+    );
+
+
+/* ==================================================
+   RESTART
+================================================== */
+
+function restart(){
+
+    document
+        .getElementById(
+            "screen" + currentScreen
+        )
+        .classList.remove("active");
+
+    currentScreen = 1;
+
+    giftOpened = false;
+
+    gift.classList.remove("open");
+
+    setTimeout(() => {
+
+        document
+            .getElementById("screen1")
+            .classList.add("active");
+
+    },200);
+
+}
+
+
+/* ==================================================
+   FIRST USER INTERACTION
+================================================== */
+
+document.addEventListener(
+    "click",
+    function(){
+
+        /*
+           Browser autoplay restrictions mean
+           music starts only when the user clicks
+           the music button.
+        */
+
+    },
+    {once:true}
+);
+
+</script>
+
+</body>
+</html>
